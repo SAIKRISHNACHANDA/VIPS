@@ -78,6 +78,62 @@
                 showThumbByDefault: false,
                 cssEasing: 'linear'
             });
+
+            lightGallery(document.getElementById('animated-lightbox4'), {
+                thumbnail: true,
+                animateThumb: false,
+                showThumbByDefault: false,
+                cssEasing: 'linear'
+            });
+
+            lightGallery(document.getElementById('animated-lightbox5'), {
+                thumbnail: true,
+                animateThumb: false,
+                showThumbByDefault: false,
+                cssEasing: 'linear'
+            });
+
+            lightGallery(document.getElementById('animated-lightbox-npw'), {
+                thumbnail: true,
+                animateThumb: false,
+                showThumbByDefault: false,
+                cssEasing: 'linear'
+            });
+
+            lightGallery(document.getElementById('animated-lightbox-amr'), {
+                thumbnail: true,
+                animateThumb: false,
+                showThumbByDefault: false,
+                cssEasing: 'linear'
+            });
+
+            lightGallery(document.getElementById('animated-lightbox-orientation'), {
+                thumbnail: true,
+                animateThumb: false,
+                showThumbByDefault: false,
+                cssEasing: 'linear'
+            });
+
+            lightGallery(document.getElementById('animated-lightbox-bathukamma'), {
+                thumbnail: true,
+                animateThumb: false,
+                showThumbByDefault: false,
+                cssEasing: 'linear'
+            });
+
+            lightGallery(document.getElementById('animated-lightbox-graduation'), {
+                thumbnail: true,
+                animateThumb: false,
+                showThumbByDefault: false,
+                cssEasing: 'linear'
+            });
+
+            lightGallery(document.getElementById('animated-lightbox-timetables'), {
+                thumbnail: true,
+                animateThumb: false,
+                showThumbByDefault: false,
+                cssEasing: 'linear'
+            });
         },
 
         magnigyPopup: function () {
