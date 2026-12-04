@@ -109,7 +109,7 @@
                         display: flex;
                         gap: 20px;
                         overflow-x: auto;
-                        scroll-snap-type: x mandatory;
+                        scroll-snap-type: none;
                         scroll-behavior: smooth;
                         -webkit-overflow-scrolling: touch;
                         padding-bottom: 12px;
@@ -124,8 +124,8 @@
                         border-radius: 999px;
                     }
                     .mou-comp-card {
-                        flex: 0 0 340px;
-                        max-width: 340px;
+                        flex: 0 0 420px;
+                        max-width: 420px;
                         scroll-snap-align: start;
                         background: #ffffff;
                         border: 1px solid #e2e8f0;
@@ -296,6 +296,46 @@
                 </div>
             </div>
         </div>
+
+        <script>
+            // Continuous smooth auto-scroll for the MoU events track.
+            (function () {
+                var track = document.getElementById('mouRecentEventsTrack');
+                if (!track) return;
+                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+                var paused = false;
+                var SPEED = 1.0;
+                var lastTs = 0;
+
+                function step(ts) {
+                    if (!lastTs) lastTs = ts;
+                    var dt = ts - lastTs;
+                    lastTs = ts;
+                    if (!paused && !document.hidden) {
+                        var maxLeft = track.scrollWidth - track.clientWidth;
+                        if (maxLeft > 0) {
+                            var next = track.scrollLeft + SPEED * (dt / 16.67);
+                            if (next >= maxLeft - 1) {
+                                track.scrollLeft = 0;
+                            } else {
+                                track.scrollLeft = next;
+                            }
+                        }
+                    }
+                    window.requestAnimationFrame(step);
+                }
+
+                ['mouseenter', 'touchstart', 'focusin', 'pointerdown'].forEach(function (evt) {
+                    track.addEventListener(evt, function () { paused = true; }, { passive: true });
+                });
+                ['mouseleave', 'touchend', 'touchcancel', 'focusout'].forEach(function (evt) {
+                    track.addEventListener(evt, function () { paused = false; }, { passive: true });
+                });
+
+                window.requestAnimationFrame(step);
+            })();
+        </script>
         <!-- End Landmark MoU Horizontal Scrolling Banner Section -->
 
         <!-- Start National Pharmacy Week 2026 Section -->

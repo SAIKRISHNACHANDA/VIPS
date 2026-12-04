@@ -611,12 +611,6 @@
                 <div class="single-banner banner1"></div>
               </div>
             </div>
-
-            <div class="col-lg-12">
-              <div class="testimonial-style-two radius">
-                <div class="single-banner banner2"></div>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -634,19 +628,13 @@
           .banner1 {
             background-image: url("assets/images/banner/Vaagdevi Banner-1.png");
           }
-          .banner2 {
-            background-image: url("assets/images/banner/admissions-2026-27-banner.png");
-          }
 
           /* 📱 Mobile View */
           @media (max-width: 768px) {
             /* Section 1 mobile banners */
-            
+
             .banner1 {
               background-image: url("assets/images/banner/Vaagdevi Banner-mobile-1.png");
-            }
-            .banner2 {
-              background-image: url("assets/images/banner/admissions-2026-27-banner.png");
             }
 
             /* Smaller height for phones */
@@ -710,15 +698,16 @@
       <!-- End Testimonial Area  -->
 
       <!-- ========================================================
-           LANDMARK MOU HORIZONTAL SCROLLING BANNER SECTION
+           LATEST EVENTS HORIZONTAL SCROLLING BANNER SECTION
+           (cards mirror the newest albums in gallery.html)
            ======================================================== -->
       <div class="container mt--20 mb--30" data-sal="slide-up" data-sal-duration="700">
-        <div class="mou-component-wrapper" style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;">
+        <div class="evt-component-wrapper" style="font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;">
           <style>
-            .mou-home-header-bar {
+            .evt-home-header-bar {
               background: #ffffff;
               border: 1px solid #e2e8f0;
-              border-left: 6px solid #10b981;
+              border-left: 6px solid #0284c7;
               border-radius: 16px;
               padding: 16px 22px;
               margin-bottom: 20px;
@@ -728,7 +717,7 @@
               gap: 16px;
               box-shadow: 0 4px 20px -3px rgba(15, 23, 42, 0.06);
             }
-            .mou-home-title {
+            .evt-home-title {
               font-size: clamp(1.1rem, 1.7vw, 1.45rem);
               font-weight: 800;
               color: #0f172a;
@@ -740,10 +729,10 @@
               align-items: center;
               gap: 10px;
             }
-            .mou-home-badge {
-              background: #f0fdf4;
-              color: #16a34a;
-              border: 1px solid #bbf7d0;
+            .evt-home-badge {
+              background: #eff6ff;
+              color: #0284c7;
+              border: 1px solid #bae6fd;
               padding: 4px 10px;
               border-radius: 8px;
               font-size: 0.75rem;
@@ -755,7 +744,7 @@
               gap: 5px;
               flex-shrink: 0;
             }
-            .mou-home-sub {
+            .evt-home-sub {
               font-size: 0.88rem;
               color: #64748b;
               margin: 4px 0 0 0;
@@ -764,198 +753,375 @@
               text-overflow: ellipsis;
               font-weight: 500;
             }
-            .mou-home-track {
-              display: flex;
-              gap: 20px;
+            .evt-home-track {
+              display: grid;
+              grid-auto-flow: column;
+              grid-template-rows: repeat(2, auto);
+              grid-auto-columns: calc((100% - 36px) / 2.6);
+              gap: 18px;
               overflow-x: auto;
-              scroll-snap-type: x mandatory;
+              scroll-snap-type: none;
               scroll-behavior: smooth;
               -webkit-overflow-scrolling: touch;
-              padding-bottom: 12px;
-              scrollbar-width: thin;
-              scrollbar-color: #cbd5e1 transparent;
+              padding-bottom: 8px;
+              scrollbar-width: none;
+              scrollbar-color: transparent transparent;
             }
-            .mou-home-track::-webkit-scrollbar {
-              height: 6px;
+            .evt-home-track::-webkit-scrollbar {
+              display: none;
+              height: 0;
             }
-            .mou-home-track::-webkit-scrollbar-thumb {
-              background: #cbd5e1;
-              border-radius: 999px;
+            .evt-home-track::-webkit-scrollbar-thumb {
+              background: transparent;
             }
-            .mou-home-card {
-              flex: 0 0 340px;
-              max-width: 340px;
+            .evt-home-card {
+              width: 100%;
               scroll-snap-align: start;
               background: #ffffff;
-              border: 1px solid #e2e8f0;
-              border-radius: 18px;
+              border: 1px solid rgba(15, 23, 42, 0.06);
+              border-radius: 22px;
               overflow: hidden;
-              box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08);
-              transition: transform 0.35s ease, box-shadow 0.35s ease;
+              box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+              transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
               display: flex;
               flex-direction: column;
+              text-decoration: none;
+              color: inherit;
             }
-            .mou-home-card:hover {
-              transform: translateY(-6px);
-              box-shadow: 0 24px 45px -10px rgba(15, 23, 42, 0.16);
+            .evt-home-card:hover,
+            .evt-home-card:focus-visible {
+              transform: translateY(-4px);
+              box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05), 0 20px 40px -14px rgba(15, 23, 42, 0.18);
+              color: inherit;
+              outline: none;
             }
-            .mou-home-img-box {
-              height: 220px;
+            .evt-home-img-box {
+              height: 270px;
               position: relative;
               overflow: hidden;
               background: #0f172a;
             }
-            .mou-home-img {
+            .evt-home-img {
               width: 100%;
               height: 100%;
               object-fit: cover;
+              object-position: center top;
               transition: transform 0.6s ease;
             }
-            .mou-home-card:hover .mou-home-img {
+            .evt-home-card:hover .evt-home-img {
               transform: scale(1.06);
             }
-            .mou-home-chip {
+            .evt-home-chip {
               position: absolute;
               top: 12px;
               left: 12px;
-              background: rgba(15, 23, 42, 0.85);
+              background: rgba(28, 28, 30, 0.72);
               color: #ffffff;
-              font-size: 0.72rem;
-              font-weight: 700;
-              padding: 4px 10px;
-              border-radius: 6px;
-              backdrop-filter: blur(6px);
-              -webkit-backdrop-filter: blur(6px);
-              border: 1px solid rgba(255, 255, 255, 0.2);
+              font-size: 0.68rem;
+              font-weight: 600;
+              letter-spacing: 0.01em;
+              padding: 5px 11px;
+              border-radius: 999px;
+              backdrop-filter: saturate(180%) blur(20px);
+              -webkit-backdrop-filter: saturate(180%) blur(20px);
+              border: 1px solid rgba(255, 255, 255, 0.14);
+              z-index: 1;
             }
-            .mou-home-body {
-              padding: 16px;
+            .evt-home-date {
+              position: absolute;
+              right: 12px;
+              bottom: 12px;
+              background: rgba(255, 255, 255, 0.78);
+              color: #1d1d1f;
+              font-size: 0.68rem;
+              font-weight: 600;
+              padding: 5px 11px;
+              border-radius: 999px;
+              backdrop-filter: saturate(180%) blur(20px);
+              -webkit-backdrop-filter: saturate(180%) blur(20px);
+              z-index: 1;
+            }
+            .evt-home-body {
+              padding: 14px 16px 16px;
               display: flex;
               flex-direction: column;
               flex-grow: 1;
             }
-            .mou-home-card-title {
-              font-size: 1rem;
-              font-weight: 700;
-              color: #0f172a;
-              margin-bottom: 6px;
+            .evt-home-card-title {
+              font-size: 0.98rem;
+              font-weight: 600;
+              letter-spacing: -0.01em;
+              color: #1d1d1f;
+              margin-bottom: 4px;
             }
-            .mou-home-card-text {
-              font-size: 0.84rem;
-              color: #64748b;
-              line-height: 1.5;
-              margin: 0;
+            .evt-home-card-text {
+              font-size: 0.82rem;
+              color: #6e6e73;
+              line-height: 1.45;
+              margin: 0 0 10px 0;
+              display: -webkit-box;
+              -webkit-line-clamp: 2;
+              -webkit-box-orient: vertical;
+              overflow: hidden;
             }
-            .mou-home-btn-nav {
-              width: 40px;
-              height: 40px;
-              border-radius: 12px;
-              border: 1px solid #e2e8f0;
-              background: #ffffff;
-              color: #0f172a;
+            .evt-home-card-link {
+              margin-top: auto;
+              font-size: 0.78rem;
+              font-weight: 600;
+              color: #0071e3;
+              letter-spacing: -0.01em;
+            }
+            .evt-home-btn-nav {
+              width: 38px;
+              height: 38px;
+              border-radius: 999px;
+              border: none;
+              background: rgba(0, 0, 0, 0.06);
+              color: #1d1d1f;
               display: flex;
               align-items: center;
               justify-content: center;
               cursor: pointer;
-              font-size: 0.9rem;
-              transition: all 0.25s ease;
-              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+              font-size: 0.85rem;
+              transition: background 0.2s ease, transform 0.2s ease;
             }
-            .mou-home-btn-nav:hover {
-              background: #0f172a;
-              color: #ffffff;
-              border-color: #0f172a;
-              transform: translateY(-2px);
+            .evt-home-btn-nav:hover {
+              background: rgba(0, 0, 0, 0.1);
+              color: #1d1d1f;
+              transform: none;
+            }
+            .evt-home-btn-nav:active {
+              transform: scale(0.94);
+            }
+            @media (max-width: 767.98px) {
+              .evt-home-header-bar {
+                flex-wrap: wrap;
+                padding: 14px 16px;
+              }
+              .evt-home-title {
+                white-space: normal;
+                flex-wrap: wrap;
+                line-height: 1.3;
+              }
+              .evt-home-sub {
+                white-space: normal;
+              }
+              .evt-home-actions {
+                width: 100%;
+                justify-content: flex-end;
+              }
+            }
+            @media (max-width: 991.98px) {
+              .evt-home-track {
+                grid-auto-columns: calc((100% - 20px) / 1.8);
+              }
+            }
+            @media (max-width: 575.98px) {
+              .evt-home-track {
+                grid-template-rows: auto;
+                grid-auto-columns: 85%;
+              }
+              .evt-home-img-box {
+                height: 180px;
+              }
             }
           </style>
 
           <!-- STRICT ONE-LINE HEADING BAR -->
-          <div class="mou-home-header-bar">
+          <div class="evt-home-header-bar">
             <div style="min-width: 0; flex: 1;">
-              <h3 class="mou-home-title">
-                <span class="mou-home-badge"><i class="fas fa-handshake"></i> Landmark MoU</span>
-                <span>MoU Signed & Exchanged with CSIR - Indian Institute of Chemical Technology (IICT), Hyderabad</span>
+              <h3 class="evt-home-title">
+                <span class="evt-home-badge"><i class="fas fa-camera-retro"></i> Latest Events</span>
+                <span>Recent Happenings at VIPS Campus</span>
               </h3>
-              <p class="mou-home-sub">
-                In the distinguished presence of Dr. D. Srinivas Reddy (Director, CSIR-IICT), Dr. S. Rammohan, Dr. Prasenjit Das, Dr. M. Swapna Reddy, Dr. T. Sreekanth & Mr. J. Pramod Srinivas.
+              <p class="evt-home-sub">
+                Fresh moments from our photo gallery: community outreach, graduation, orientation, cultural celebrations, industrial visits and more.
               </p>
             </div>
-            <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
-              <button class="mou-home-btn-nav" onclick="document.getElementById('mouHomeTrack').scrollBy({left: -360, behavior: 'smooth'})" title="Scroll Left" aria-label="Scroll Left">
+            <div class="evt-home-actions" style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+              <button class="evt-home-btn-nav" type="button" onclick="document.getElementById('evtHomeTrack').scrollBy({left: -360, behavior: 'smooth'})" title="Scroll Left" aria-label="Scroll Left">
                 <i class="fas fa-chevron-left"></i>
               </button>
-              <button class="mou-home-btn-nav" onclick="document.getElementById('mouHomeTrack').scrollBy({left: 360, behavior: 'smooth'})" title="Scroll Right" aria-label="Scroll Right">
+              <button class="evt-home-btn-nav" type="button" onclick="document.getElementById('evtHomeTrack').scrollBy({left: 360, behavior: 'smooth'})" title="Scroll Right" aria-label="Scroll Right">
                 <i class="fas fa-chevron-right"></i>
               </button>
-              <a href="mou-csir-iict.html" class="mou-home-btn-nav" style="width: auto; padding: 0 16px; text-decoration: none; font-weight: 700; font-size: 0.85rem; background: #0284c7; color: #ffffff; border-color: #0284c7;" title="View Full Showcase Page">
-                <span>Explore MoU Hub</span> <i class="fas fa-arrow-right ms-1"></i>
+              <a href="gallery.html" class="evt-home-btn-nav" style="width: auto; padding: 0 16px; text-decoration: none; font-weight: 600; font-size: 0.82rem; background: #1d1d1f; color: #ffffff; letter-spacing: -0.01em;" title="View Full Photo Gallery">
+                <span>View Full Gallery</span> <i class="fas fa-arrow-right ms-1"></i>
               </a>
             </div>
           </div>
 
-          <!-- HORIZONTAL SCROLLING TRACK -->
-          <div class="mou-home-track" id="mouHomeTrack">
-            
-            <!-- Card 1 -->
-            <div class="mou-home-card">
-              <div class="mou-home-img-box">
-                <span class="mou-home-chip"><i class="fas fa-file-contract text-warning me-1"></i> MoU Exchange</span>
-                <img src="assets/images/mou-csir-iict/mou-exchange-ceremony.jpg" alt="MoU Exchange Ceremony with CSIR-IICT" class="mou-home-img" />
-              </div>
-              <div class="mou-home-body">
-                <h4 class="mou-home-card-title">Official MoU Documents Exchange</h4>
-                <p class="mou-home-card-text">
-                  Dr. M. Swapna Reddy (Principal, VIPS) exchanging the signed MoU with Dr. D. Srinivas Reddy (Director, CSIR-IICT) and dignitaries.
-                </p>
-              </div>
-            </div>
+          <!-- HORIZONTAL SCROLLING TRACK (newest first) -->
+          <div class="evt-home-track" id="evtHomeTrack" aria-label="Latest events from the photo gallery">
 
-            <!-- Card 2 -->
-            <div class="mou-home-card">
-              <div class="mou-home-img-box">
-                <span class="mou-home-chip"><i class="fas fa-award text-success me-1"></i> Director Felicitation</span>
-                <img src="assets/images/mou-csir-iict/mou-memento-director.jpg" alt="Presenting memento to Director CSIR-IICT" class="mou-home-img" />
+            <!-- Card 1: UBA Chenaram Village Visit -->
+            <a class="evt-home-card" href="gallery.html#uba-chenaram-visit" title="View UBA Chenaram Village Visit photos in the gallery">
+              <div class="evt-home-img-box">
+                <span class="evt-home-chip"><i class="fas fa-hands-helping text-success me-1"></i> Community Outreach</span>
+                <img src="assets/images/uba/chenaram-visit.jpg" alt="Unnat Bharat Abhiyan Chenaram Village Visit" class="evt-home-img" loading="lazy" />
+                <span class="evt-home-date"><i class="far fa-calendar-alt me-1"></i> 26 Nov 2026</span>
               </div>
-              <div class="mou-home-body">
-                <h4 class="mou-home-card-title">Memento Presentation to Director</h4>
-                <p class="mou-home-card-text">
-                  Presenting the auspicious framed memento of Goddess Saraswati to Dr. D. Srinivas Reddy in his official chamber at CSIR-IICT.
+              <div class="evt-home-body">
+                <h4 class="evt-home-card-title">Unnat Bharat Abhiyan (UBA) &ndash; Chenaram Village Visit</h4>
+                <p class="evt-home-card-text">
+                  Faculty and students visited Chenaram Village, interacted with residents and gathered baseline insights on community needs for sustainable rural development.
                 </p>
+                <span class="evt-home-card-link">View Photos <i class="fas fa-arrow-right ms-1"></i></span>
               </div>
-            </div>
+            </a>
 
-            <!-- Card 3 -->
-            <div class="mou-home-card">
-              <div class="mou-home-img-box">
-                <span class="mou-home-chip"><i class="fas fa-lightbulb text-info me-1"></i> BDRM & KIM Dept</span>
-                <img src="assets/images/mou-csir-iict/mou-felicitation-bdrm.jpg" alt="Felicitation with Dr. Rammohan & Dr. Prasenjit Das" class="mou-home-img" />
+            <!-- Card 2: Graduation Day -->
+            <a class="evt-home-card" href="gallery.html#graduation-day" title="View Graduation Day photos in the gallery">
+              <div class="evt-home-img-box">
+                <span class="evt-home-chip"><i class="fas fa-graduation-cap text-warning me-1"></i> Convocation &amp; Awards</span>
+                <img src="assets/images/gallery/Graduation Day 10.jpg" alt="Graduation Day at Vaagdevi Institute of Pharmaceutical Sciences" class="evt-home-img" loading="lazy" />
               </div>
-              <div class="mou-home-body">
-                <h4 class="mou-home-card-title">Felicitation with BDRM & KIM Leaders</h4>
-                <p class="mou-home-card-text">
-                  Honoring Dr. S. Rammohan (Chief Scientist, BDRM & KIM) and Dr. Prasenjit Das (Senior Technical Officer & Indian Patent Prosecutor).
+              <div class="evt-home-body">
+                <h4 class="evt-home-card-title">Graduation Day</h4>
+                <p class="evt-home-card-text">
+                  Celebrating our graduating class at the convocation and awards ceremony, honouring academic excellence and the journey of our pharmacy graduates.
                 </p>
+                <span class="evt-home-card-link">View Photos <i class="fas fa-arrow-right ms-1"></i></span>
               </div>
-            </div>
+            </a>
 
-            <!-- Card 4 -->
-            <div class="mou-home-card">
-              <div class="mou-home-img-box">
-                <span class="mou-home-chip"><i class="fas fa-map-marker-alt text-danger me-1"></i> Secunderabad Session</span>
-                <img src="assets/images/mou-csir-iict/mou-roundtable-discussion.jpg" alt="Executive Roundtable and Signing Meeting at CSIR-IICT" class="mou-home-img" />
+            <!-- Card 3: Orientation Programme 2026 -->
+            <a class="evt-home-card" href="gallery.html#orientation-2026" title="View Orientation Programme 2026 photos in the gallery">
+              <div class="evt-home-img-box">
+                <span class="evt-home-chip"><i class="fas fa-user-graduate text-info me-1"></i> B. Pharmacy &amp; Pharm. D 1st Year</span>
+                <img src="assets/images/orientation-2026/1.jpg" alt="Orientation Programme 2026" class="evt-home-img" loading="lazy" />
+                <span class="evt-home-date"><i class="far fa-calendar-alt me-1"></i> 22 Oct 2026</span>
               </div>
-              <div class="mou-home-body">
-                <h4 class="mou-home-card-title">Executive Discussion & Formal Signing</h4>
-                <p class="mou-home-card-text">
-                  High-level strategic discussion on drug discovery research, pharmaceutical technology incubation, and student placement initiatives.
+              <div class="evt-home-body">
+                <h4 class="evt-home-card-title">Orientation Programme &ndash; 2026</h4>
+                <p class="evt-home-card-text">
+                  Welcoming the new batch of B. Pharmacy and Pharm. D first-year students with an introduction to the institute, faculty, curriculum and campus life.
                 </p>
+                <span class="evt-home-card-link">View Photos <i class="fas fa-arrow-right ms-1"></i></span>
               </div>
-            </div>
+            </a>
+
+            <!-- Card 4: Bathukamma Celebrations -->
+            <a class="evt-home-card" href="gallery.html#bathukamma-celebrations" title="View Bathukamma Celebrations photos in the gallery">
+              <div class="evt-home-img-box">
+                <span class="evt-home-chip"><i class="fas fa-spa text-danger me-1"></i> Cultural Festivities</span>
+                <img src="assets/images/bathukamma/1.jpg" alt="Bathukamma Celebrations at VIPS" class="evt-home-img" loading="lazy" />
+              </div>
+              <div class="evt-home-body">
+                <h4 class="evt-home-card-title">Bathukamma Celebrations</h4>
+                <p class="evt-home-card-text">
+                  Faculty and students celebrated the vibrant floral festival of Bathukamma on campus with traditional attire, festive spirit and handcrafted floral arrangements.
+                </p>
+                <span class="evt-home-card-link">View Photos <i class="fas fa-arrow-right ms-1"></i></span>
+              </div>
+            </a>
+
+            <!-- Card 5: Industrial Visit -->
+            <a class="evt-home-card" href="gallery.html#industrial-visit" title="View Industrial Visit photos in the gallery">
+              <div class="evt-home-img-box">
+                <span class="evt-home-chip"><i class="fas fa-industry text-warning me-1"></i> Student Exposure</span>
+                <img src="assets/images/industrial-visit/1.jpg" alt="Industrial Visit by pharmacy students" class="evt-home-img" loading="lazy" />
+              </div>
+              <div class="evt-home-body">
+                <h4 class="evt-home-card-title">Industrial Visit</h4>
+                <p class="evt-home-card-text">
+                  Students gained first-hand exposure to pharmaceutical manufacturing, quality control and regulatory practices during an industry visit.
+                </p>
+                <span class="evt-home-card-link">View Photos <i class="fas fa-arrow-right ms-1"></i></span>
+              </div>
+            </a>
+
+            <!-- Card 6: Earth Week Celebrations -->
+            <a class="evt-home-card" href="gallery.html#earth-week-celebrations" title="View Earth Week Celebrations photos in the gallery">
+              <div class="evt-home-img-box">
+                <span class="evt-home-chip"><i class="fas fa-leaf text-success me-1"></i> Green Campus</span>
+                <img src="assets/images/EVC/1.png" alt="Earth Week Celebrations" class="evt-home-img" loading="lazy" />
+              </div>
+              <div class="evt-home-body">
+                <h4 class="evt-home-card-title">Earth Week Celebrations</h4>
+                <p class="evt-home-card-text">
+                  Awareness drives and green initiatives on campus marking Earth Week, promoting sustainability among students and staff.
+                </p>
+                <span class="evt-home-card-link">View Photos <i class="fas fa-arrow-right ms-1"></i></span>
+              </div>
+            </a>
+
+            <!-- Card 7: PHARMAKON'26 National Conference -->
+            <a class="evt-home-card" href="gallery.html#pharmakon-26" title="View PHARMAKON'26 National Conference in the gallery">
+              <div class="evt-home-img-box">
+                <span class="evt-home-chip"><i class="fas fa-microphone-alt text-info me-1"></i> National Conference</span>
+                <img src="assets/images/banner/vaagdevi upcoming-event png.png" alt="PHARMAKON'26 National Conference" class="evt-home-img" loading="lazy" />
+              </div>
+              <div class="evt-home-body">
+                <h4 class="evt-home-card-title">National Conference &ndash; PHARMAKON'26</h4>
+                <p class="evt-home-card-text">
+                  Two-day national conference bringing together researchers, industry experts and students for scientific sessions and knowledge exchange.
+                </p>
+                <span class="evt-home-card-link">View Details <i class="fas fa-arrow-right ms-1"></i></span>
+              </div>
+            </a>
+
+            <!-- Card 8: Annual Day / Sports Meet -->
+            <a class="evt-home-card" href="gallery.html#annual-day" title="View Annual Day & Sports Meet photos in the gallery">
+              <div class="evt-home-img-box">
+                <span class="evt-home-chip"><i class="fas fa-trophy text-warning me-1"></i> Annual Day &amp; Sports</span>
+                <img src="assets/images/Day1/day 1-10.JPG" alt="Annual Day and Sports Meet at VIPS" class="evt-home-img" loading="lazy" />
+              </div>
+              <div class="evt-home-body">
+                <h4 class="evt-home-card-title">Annual Day &amp; Sports Meet</h4>
+                <p class="evt-home-card-text">
+                  A day of celebration, athletic contests and cultural performances bringing together students, faculty and staff in true campus spirit.
+                </p>
+                <span class="evt-home-card-link">View Photos <i class="fas fa-arrow-right ms-1"></i></span>
+              </div>
+            </a>
 
           </div>
+
+          <script>
+            // Continuous smooth auto-scroll for the Latest Events track (Apple-style marquee).
+            // Pauses on hover, touch and focus; skipped for reduced-motion users.
+            (function () {
+              var track = document.getElementById('evtHomeTrack');
+              if (!track) return;
+              if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+              var paused = false;
+              var SPEED = 1.0; // pixels per frame (~60px/sec at 60fps)
+              var rafId = null;
+              var lastTs = 0;
+
+              function step(ts) {
+                if (!lastTs) lastTs = ts;
+                var dt = ts - lastTs;
+                lastTs = ts;
+                if (!paused && !document.hidden) {
+                  var maxLeft = track.scrollWidth - track.clientWidth;
+                  if (maxLeft > 0) {
+                    var next = track.scrollLeft + SPEED * (dt / 16.67);
+                    if (next >= maxLeft - 1) {
+                      track.scrollLeft = 0;
+                    } else {
+                      track.scrollLeft = next;
+                    }
+                  }
+                }
+                rafId = window.requestAnimationFrame(step);
+              }
+
+              ['mouseenter', 'touchstart', 'focusin', 'pointerdown'].forEach(function (evt) {
+                track.addEventListener(evt, function () { paused = true; }, { passive: true });
+              });
+              ['mouseleave', 'touchend', 'touchcancel', 'focusout'].forEach(function (evt) {
+                track.addEventListener(evt, function () { paused = false; }, { passive: true });
+              });
+
+              rafId = window.requestAnimationFrame(step);
+            })();
+          </script>
         </div>
       </div>
-      <!-- End Landmark MoU Horizontal Scrolling Banner Section -->
+      <!-- End Latest Events Horizontal Scrolling Banner Section -->
 
       <!-- Start Welcome / About Section with Full Campus Background Image -->
       <div class="rainbow-about-area mt--60 mb--60 position-relative overflow-hidden" style="background: url('assets/images/banner/footer.png') no-repeat center center / cover; padding: 40px 0 35px 0; border-radius: 24px; margin-left: 15px; margin-right: 15px; min-height: 750px; display: flex; flex-direction: column; justify-content: space-between;">
